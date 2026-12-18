@@ -1,3 +1,19 @@
 spring:
   application:
     name: kafka-stream-demo
+  kafka:
+    bootstrap-servers: localhost:9092
+    streams:
+      application-id: event-router
+      properties:
+        num.stream.threads: 1
+        processing.exception.handler.global.enabled: true
+
+app:
+  topics:
+    input: events.input
+    output-prefix: "events."   # events.order-created, events.payment-processed, ...
+    dlq: events.dlq
+    partitions: 3
+  handler:
+    delay-ms: 0                # simulated work per event, to see how latency grows under load
